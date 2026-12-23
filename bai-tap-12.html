@@ -16,8 +16,9 @@
 const C = String.raw;
 window.PRACTICE = {
   lesson: 12,
-  title: "Tổng ôn tập và Luyện đề",
-  intro: "Đề luyện tổng hợp toàn khóa. Phần 1 gồm 12 câu đọc code ở mức đề thi. Phần 2 gồm 5 bài tự luận bám theo đề thi thử ở slide buổi 12. Hãy bấm giờ khoảng <b>75 phút</b> cho phần 2.",
+  title: "Ôn cuối kỳ Cơ sở lập trình C#",
+  intro: "Lần vết và sửa lỗi với 12 câu trắc nghiệm. Khi làm <a href=\"buoi-12.html#11\">đề mô phỏng cuối kỳ theo nội dung học phần UEH</a>, dành <b>75 phút cho Câu 1–3</b>. Hai bài cuối dùng để luyện thêm ma trận và lọc số. Xem yêu cầu của giảng viên trên LMS để biết phạm vi và hình thức thi của lớp.",
+  codeNote: "Với Câu 1–3, viết chương trình Console dùng <code>class Program</code> và <code>static void Main</code>, tách các hàm theo đề. Chấm tự động kiểm tra đầu ra. Xem <a href=\"buoi-12.html#12\">thang điểm tự chấm</a> để rà lại cách viết hàm và thuật toán.",
   quiz: [
     { q: "Kết quả in ra?", run: true, mono: true,
       code: C`
@@ -126,8 +127,8 @@ window.PRACTICE = {
                     dem++;
             return (double)tong / dem;
         }`,
-      opts: ["Không có lỗi", "dem++ nằm ngoài if nên đếm cả số không dương", "Phải dùng foreach", "Thiếu ép kiểu"], ans: 1,
-      why: "Thụt lề không có ý nghĩa trong C#. Không có <code>{ }</code> nên if chỉ bao lệnh <code>tong += a[i];</code>, còn <code>dem++</code> chạy cho mọi i. Ngoài ra cần xử lý dem = 0." },
+      opts: ["Không có lỗi", "dem++ nằm ngoài for nên chỉ chạy một lần", "Phải dùng foreach", "Thiếu ép kiểu"], ans: 1,
+      why: "Thân <code>for</code> chỉ gồm câu <code>if</code>, và <code>if</code> chỉ điều khiển lệnh cộng. Bọc thân <code>for</code> và thân <code>if</code> bằng ngoặc nhọn để đếm đúng số dương, rồi xử lý trường hợp <code>dem == 0</code>." },
     { q: "Kết quả in ra?", run: true, mono: true,
       code: C`
         int dem = 0;
@@ -154,16 +155,25 @@ window.PRACTICE = {
       why: "g, m, r đều xuất hiện 2 lần. Dùng <code>&gt;</code> ngặt nên giữ chữ cái đầu tiên theo bảng chữ cái đạt max: g." }
   ],
   problems: [
-    { id: "cau1", title: "Đề câu 1 · Xử lý số nguyên", level: 2,
-      desc: "<p>Nhập số nguyên dương n (≤ 10000). In 3 dòng:</p><ul><li><code>Tổng chữ số: …</code></li><li><code>Là số nguyên tố</code> hoặc <code>Không là số nguyên tố</code></li><li><code>Số hoàn hảo nhỏ hơn n: …</code> (các số cách nhau dấu cách) hoặc <code>Số hoàn hảo nhỏ hơn n: Không có</code></li></ul>",
+    { id: "cau1", title: "Câu 1 · Hàm xử lý số nguyên (3 điểm)", level: 2,
+      desc: "<p>Nhập một số nguyên n (1 ≤ n ≤ 10.000). Viết các hàm <code>TongChuSo</code>, <code>LaSNT</code> và <code>LaHoanHao</code>. Số hoàn hảo lớn hơn 1 và bằng tổng các ước dương nhỏ hơn chính nó.</p><p>In 3 dòng theo thứ tự:</p><ul><li><code>Tổng chữ số: …</code></li><li><code>Là số nguyên tố</code> hoặc <code>Không là số nguyên tố</code></li><li><code>Số hoàn hảo nhỏ hơn n: …</code> (tăng dần, cách nhau bằng dấu cách) hoặc <code>Số hoàn hảo nhỏ hơn n: Không có</code></li></ul>",
       samples: [{ in: "1000", out: "Tổng chữ số: 1\nKhông là số nguyên tố\nSố hoàn hảo nhỏ hơn n: 6 28 496" }],
-      tests: ["1", "2", "29", "7", "9973"],
+      tests: ["1", "2", "6", "29", "49", "10000"],
       solution: C`
         using System;
 
         class Program
         {
-            static int TongChuSo(int n) { int t = 0; while (n > 0) { t += n % 10; n /= 10; } return t; }
+            static int TongChuSo(int n)
+            {
+                int tong = 0;
+                while (n > 0)
+                {
+                    tong += n % 10;
+                    n /= 10;
+                }
+                return tong;
+            }
 
             static bool LaSNT(int n)
             {
@@ -175,9 +185,10 @@ window.PRACTICE = {
             static bool LaHoanHao(int n)
             {
                 if (n < 2) return false;
-                int t = 0;
-                for (int i = 1; i <= n / 2; i++) if (n % i == 0) t += i;
-                return t == n;
+                int tong = 0;
+                for (int uoc = 1; uoc <= n / 2; uoc++)
+                    if (n % uoc == 0) tong += uoc;
+                return tong == n;
             }
 
             static void Main(string[] args)
@@ -186,14 +197,15 @@ window.PRACTICE = {
                 Console.WriteLine($"Tổng chữ số: {TongChuSo(n)}");
                 Console.WriteLine(LaSNT(n) ? "Là số nguyên tố" : "Không là số nguyên tố");
                 string hh = "";
-                for (int i = 1; i < n; i++) if (LaHoanHao(i)) hh += (hh == "" ? "" : " ") + i;
+                for (int i = 2; i < n; i++)
+                    if (LaHoanHao(i)) hh += (hh == "" ? "" : " ") + i;
                 Console.WriteLine("Số hoàn hảo nhỏ hơn n: " + (hh == "" ? "Không có" : hh));
             }
         }` },
-    { id: "cau2", title: "Đề câu 2 · Mảng một chiều", level: 3,
-      desc: "<p>Dòng 1: n. Dòng 2: n số nguyên. Dòng 3: x. In 4 dòng:</p><ul><li><code>Tổng lẻ: …</code> (tổng các phần tử lẻ)</li><li><code>Vị trí max cuối: …</code> (vị trí cuối cùng của giá trị lớn nhất, từ 0)</li><li><code>Giảm dần: …</code> (mảng sau khi sắp giảm dần)</li><li><code>Sau khi xóa x: …</code> (mảng giảm dần sau khi xóa mọi phần tử bằng x), hoặc <code>Sau khi xóa x: Mảng rỗng</code></li></ul>",
+    { id: "cau2", title: "Câu 2 · Mảng một chiều (4 điểm)", level: 3,
+      desc: "<p>Dòng 1 gồm n (1 ≤ n ≤ 100). Dòng 2 gồm n số nguyên trong đoạn [−10.000, 10.000]. Dòng 3 gồm số nguyên x. Hoàn thành <code>TongLe</code>, <code>ViTriMaxCuoi</code>, <code>SapXepGiam</code> và <code>XoaX</code>. Tự cài đặt sắp xếp và cập nhật độ dài logic bằng <code>ref int n</code> sau khi xóa.</p><p>In 4 dòng theo thứ tự:</p><ul><li><code>Tổng lẻ: …</code> (tổng các phần tử lẻ)</li><li><code>Vị trí max cuối: …</code> (chỉ số cuối của giá trị lớn nhất trong mảng ban đầu, tính từ 0)</li><li><code>Giảm dần: …</code> (mảng sau khi sắp giảm dần)</li><li><code>Sau khi xóa x: …</code> (mảng giảm dần sau khi xóa mọi phần tử bằng x), hoặc <code>Sau khi xóa x: Mảng rỗng</code></li></ul>",
       samples: [{ in: "6\n5 -3 8 2 8 5\n5", out: "Tổng lẻ: 7\nVị trí max cuối: 4\nGiảm dần: 8 8 5 5 2 -3\nSau khi xóa x: 8 8 2 -3" }],
-      tests: ["1\n4\n4", "4\n1 1 1 1\n2", "5\n-1 -7 -3 0 -7\n-7"],
+      tests: ["1\n4\n4", "4\n1 1 1 1\n2", "5\n-1 -7 -3 -1 -7\n-7", "3\n2 0 -4\n0"],
       starter: C`
         using System;
 
@@ -251,9 +263,10 @@ window.PRACTICE = {
 
             static int TongLe(int[] a, int n)
             {
-                int t = 0;
-                for (int i = 0; i < n; i++) if (a[i] % 2 != 0) t += a[i];
-                return t;
+                int tong = 0;
+                for (int i = 0; i < n; i++)
+                    if (a[i] % 2 != 0) tong += a[i];
+                return tong;
             }
 
             static int ViTriMaxCuoi(int[] a, int n)
@@ -267,13 +280,19 @@ window.PRACTICE = {
             {
                 for (int i = 0; i < n - 1; i++)
                     for (int j = i + 1; j < n; j++)
-                        if (a[j] > a[i]) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+                        if (a[j] > a[i])
+                        {
+                            int tam = a[i];
+                            a[i] = a[j];
+                            a[j] = tam;
+                        }
             }
 
             static void XoaX(int[] a, ref int n, int x)
             {
                 int k = 0;
-                for (int i = 0; i < n; i++) if (a[i] != x) a[k++] = a[i];
+                for (int i = 0; i < n; i++)
+                    if (a[i] != x) a[k++] = a[i];
                 n = k;
             }
 
@@ -298,31 +317,42 @@ window.PRACTICE = {
                 Console.WriteLine($"Sau khi xóa x: {Xuat(a, n)}");
             }
         }` },
-    { id: "cau3", title: "Đề câu 3 · Xử lý họ tên", level: 2,
-      desc: "<p>Nhập một chuỗi họ tên. In 3 dòng: họ tên đã chuẩn hóa; <code>Số từ: …</code>; <code>Họ: …, Tên: …</code> (họ là từ đầu, tên là từ cuối). Nếu chuỗi rỗng hoặc chỉ có khoảng trắng in <code>Chuỗi rỗng</code>.</p>",
+    { id: "cau3", title: "Câu 3 · Xử lý họ tên (3 điểm)", level: 2,
+      desc: "<p>Đọc một dòng họ tên. Viết hàm <code>ChuanHoa</code> để bỏ khoảng trắng ở hai đầu, gom khoảng trắng giữa các từ thành một dấu cách, viết hoa chữ đầu mỗi từ và viết thường phần còn lại.</p><p>In 3 dòng theo thứ tự: họ tên đã chuẩn hóa, <code>Số từ: …</code>, <code>Họ: …, Tên: …</code> (từ đầu và từ cuối). Nếu đầu vào chỉ có một từ, dùng từ đó cho cả họ và tên. Nếu dòng trống hoặc toàn khoảng trắng, chỉ in <code>Chuỗi rỗng</code>.</p>",
       samples: [{ in: "  trẦN   thị  thu  HÀ  ", out: "Trần Thị Thu Hà\nSố từ: 4\nHọ: Trần, Tên: Hà" }, { in: "   ", out: "Chuỗi rỗng" }],
-      tests: ["an", "NGUYEN van   b"],
+      tests: ["an", "NGUYEN\tvan   b", ""],
       solution: C`
         using System;
 
         class Program
         {
+            static string ChuanHoa(string s)
+            {
+                string[] tu = s.ToLowerInvariant()
+                               .Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 0; i < tu.Length; i++)
+                    tu[i] = char.ToUpperInvariant(tu[i][0]) + tu[i].Substring(1);
+                return string.Join(" ", tu);
+            }
+
             static void Main(string[] args)
             {
-                string s = Console.ReadLine() ?? "";
-                if (string.IsNullOrWhiteSpace(s)) { Console.WriteLine("Chuỗi rỗng"); return; }
-                string[] tu = s.Trim().ToLower().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                for (int i = 0; i < tu.Length; i++)
-                    tu[i] = char.ToUpper(tu[i][0]) + tu[i].Substring(1);
-                Console.WriteLine(string.Join(" ", tu));
+                string hoTen = ChuanHoa(Console.ReadLine() ?? "");
+                if (hoTen.Length == 0)
+                {
+                    Console.WriteLine("Chuỗi rỗng");
+                    return;
+                }
+                string[] tu = hoTen.Split(' ');
+                Console.WriteLine(hoTen);
                 Console.WriteLine($"Số từ: {tu.Length}");
                 Console.WriteLine($"Họ: {tu[0]}, Tên: {tu[tu.Length - 1]}");
             }
         }` },
     { id: "cau4", title: "Đề luyện · Ma trận", level: 3,
-      desc: "<p>Dòng 1: m n. m dòng tiếp: ma trận. In:</p><ul><li><code>Dòng tổng lớn nhất: k</code> (đánh số từ 1, bằng nhau chọn dòng trước)</li><li><code>Số nguyên tố: …</code> (số phần tử là số nguyên tố)</li><li>Ma trận sau khi <b>sắp xếp tăng dần từng cột</b> (m dòng, số cách nhau 1 dấu cách)</li></ul>",
+      desc: "<p>Dòng 1 gồm m và n (1 ≤ m, n ≤ 20). Mỗi dòng trong m dòng tiếp theo gồm n số nguyên trong [−10.000, 10.000]. In:</p><ul><li><code>Dòng tổng lớn nhất: k</code> (đánh số từ 1, bằng nhau chọn dòng trước)</li><li><code>Số nguyên tố: …</code> (số phần tử là số nguyên tố)</li><li>Ma trận sau khi <b>sắp xếp tăng dần từng cột</b> (m dòng, số cách nhau 1 dấu cách)</li></ul>",
       samples: [{ in: "3 3\n7 2 9\n1 8 4\n5 6 3", out: "Dòng tổng lớn nhất: 1\nSố nguyên tố: 4\n1 2 3\n5 6 4\n7 8 9" }],
-      tests: ["1 1\n2", "2 3\n-1 0 1\n4 4 4", "3 2\n10 11\n13 12\n10 17"],
+      tests: ["1 1\n2", "2 3\n-1 0 1\n4 4 4", "3 2\n10 11\n13 12\n10 17", "2 3\n-3 -1 -2\n-4 -1 -1"],
       solution: C`
         using System;
 
@@ -366,7 +396,7 @@ window.PRACTICE = {
             }
         }` },
     { id: "cau5", title: "Đề luyện · Lọc số trong đoạn", level: 2,
-      desc: "<p>Nhập a, b (a ≤ b, mỗi số một dòng). In các số trong đoạn [a, b] vừa <b>chia hết cho 3</b> vừa có <b>tổng chữ số chẵn</b> (cách nhau dấu cách), dòng sau in <code>TB = …</code> (2 chữ số thập phân). Nếu không có số nào in <code>Không có</code>. Với số âm, tính tổng chữ số của giá trị tuyệt đối.</p>",
+      desc: "<p>Nhập hai số nguyên a, b (−10.000 ≤ a ≤ b ≤ 10.000, b − a ≤ 1.000, mỗi số một dòng). In các số trong đoạn [a, b] vừa <b>chia hết cho 3</b> vừa có <b>tổng chữ số chẵn</b> (cách nhau dấu cách), dòng sau in <code>TB = …</code> (2 chữ số thập phân). Nếu không có số nào in <code>Không có</code>. Với số âm, tính tổng chữ số của giá trị tuyệt đối.</p>",
       samples: [{ in: "10\n40", out: "15 24 33 39\nTB = 27.75" }, { in: "1\n2", out: "Không có" }],
       tests: ["0\n0", "-20\n20", "100\n130"],
       solution: C`
