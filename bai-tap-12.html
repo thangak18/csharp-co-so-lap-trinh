@@ -17,8 +17,8 @@ const C = String.raw;
 window.PRACTICE = {
   lesson: 12,
   title: "Ôn thi thực hành cuối kỳ C#",
-  intro: "<a href=\"buoi-12.html#11\">Đề thực hành mô phỏng</a> gồm 5 phần làm trong 75 phút. Vào mục <b>Lập trình · chấm tự động</b> để viết code. Mục <b>Trắc nghiệm · trace code</b> dùng để ôn kiến thức trước khi bấm giờ.",
-  codeNote: "Làm 5 bài đầu để luyện Phần II, III, IV, V(a) và V(b). Soạn mã giả Phần I trong Word và chạy Phần V(c) trong một dự án Console trên máy. <a href=\"buoi-12.html#15\">Xem cách chạy và nộp bài</a>. Bài 6–10 là luyện thêm. Trình chấm kiểm tra đầu ra, còn slide đáp án có tiêu chí tự chấm.",
+  intro: "<a href=\"buoi-12.html#11\">Đề thực hành mô phỏng</a> gồm 5 phần trong 75 phút. Phần III và IV mỗi phần chọn một câu. Vào mục <b>Lập trình · chấm tự động</b> để viết code. Mục <b>Trắc nghiệm · trace code</b> dùng để ôn kiến thức trước khi bấm giờ.",
+  codeNote: "Trong 7 bài đầu, làm câu 2, chọn một trong câu 3–4, chọn một trong câu 5–6 rồi làm câu 7 và 8. Soạn mã giả câu 1 trong Word và chạy câu 9 (tệp tin) trên máy. <a href=\"buoi-12.html#15\">Xem cách chạy và nộp bài</a>. Các bài có nhãn Luyện thêm làm sau lượt bấm giờ. Trình chấm kiểm tra đầu ra, còn slide đáp án có tiêu chí tự chấm.",
   quiz: [
     { q: "Kết quả in ra?", run: true, mono: true,
       code: C`
@@ -155,12 +155,12 @@ window.PRACTICE = {
       why: "g, m, r đều xuất hiện 2 lần. Dùng <code>&gt;</code> ngặt nên giữ chữ cái đầu tiên theo bảng chữ cái đạt max: g." }
   ],
   problems: [
-    { id: "de-dien-ke", title: "Phần II · Chỉ số điện kế (1,5 điểm)", level: 1,
-      desc: "<p>Đọc họ tên, chỉ số cũ và chỉ số mới, mỗi giá trị một dòng. Hai chỉ số là số nguyên từ 0 đến 1.000.000, chỉ số mới ≥ chỉ số cũ. Tính số kWh đã dùng và tiền điện với đơn giá giả định 2.000 đồng/kWh. In đúng ba dòng theo mẫu, tiền in dưới dạng số nguyên.</p>",
-      samples: [{ in: "Nguyễn An\n120\n158", out: "Khách hàng: Nguyễn An\nTiêu thụ: 38 kWh\nTiền điện: 76000 đồng" }],
+    { id: "de-hoa-don-dien", title: "Phần II · Câu 2 · Hóa đơn tiền điện (1,5 điểm)", level: 1,
+      desc: "<p>Đọc họ tên, chỉ số cũ và chỉ số mới, mỗi giá trị một dòng. Hai chỉ số là số nguyên từ 0 đến 1.000.000, chỉ số mới ≥ chỉ số cũ. Đơn giá mô phỏng là 1.500 đồng/kWh, tiền thuê điện kế 12.000 đồng và phụ thu bằng 10% tiền điện. In đủ các dòng theo mẫu. Mỗi khoản tiền in dưới dạng số nguyên đồng.</p>",
+      samples: [{ in: "Nguyễn An\n120\n158", out: "HÓA ĐƠN TIỀN ĐIỆN\nKhách hàng: Nguyễn An\nChỉ số cũ: 120\nChỉ số mới: 158\nTiêu thụ: 38 kWh\nTiền điện: 57000\nTiền thuê: 12000\nPhụ thu: 5700\nTổng tiền: 74700" }],
       tests: [
-        { in: "Hà Vy\n12\n12", out: "Khách hàng: Hà Vy\nTiêu thụ: 0 kWh\nTiền điện: 0 đồng" },
-        { in: "Trần Bình\n0\n1000000", out: "Khách hàng: Trần Bình\nTiêu thụ: 1000000 kWh\nTiền điện: 2000000000 đồng" }
+        { in: "Hà Vy\n12\n12", out: "HÓA ĐƠN TIỀN ĐIỆN\nKhách hàng: Hà Vy\nChỉ số cũ: 12\nChỉ số mới: 12\nTiêu thụ: 0 kWh\nTiền điện: 0\nTiền thuê: 12000\nPhụ thu: 0\nTổng tiền: 12000" },
+        { in: "Trần Bình\n0\n1000000", out: "HÓA ĐƠN TIỀN ĐIỆN\nKhách hàng: Trần Bình\nChỉ số cũ: 0\nChỉ số mới: 1000000\nTiêu thụ: 1000000 kWh\nTiền điện: 1500000000\nTiền thuê: 12000\nPhụ thu: 150000000\nTổng tiền: 1650012000" }
       ],
       solution: C`
         using System;
@@ -173,14 +173,23 @@ window.PRACTICE = {
                 int chiSoCu = int.Parse(Console.ReadLine());
                 int chiSoMoi = int.Parse(Console.ReadLine());
                 int tieuThu = chiSoMoi - chiSoCu;
-                long tien = tieuThu * 2000L;
+                long tienDien = tieuThu * 1500L;
+                const int tienThue = 12000;
+                long phuThu = tienDien / 10;
+                long tongTien = tienDien + tienThue + phuThu;
 
+                Console.WriteLine("HÓA ĐƠN TIỀN ĐIỆN");
                 Console.WriteLine($"Khách hàng: {hoTen}");
+                Console.WriteLine($"Chỉ số cũ: {chiSoCu}");
+                Console.WriteLine($"Chỉ số mới: {chiSoMoi}");
                 Console.WriteLine($"Tiêu thụ: {tieuThu} kWh");
-                Console.WriteLine($"Tiền điện: {tien} đồng");
+                Console.WriteLine($"Tiền điện: {tienDien}");
+                Console.WriteLine($"Tiền thuê: {tienThue}");
+                Console.WriteLine($"Phụ thu: {phuThu}");
+                Console.WriteLine($"Tổng tiền: {tongTien}");
             }
         }` },
-    { id: "de-phuong-trinh", title: "Phần III · Phương trình bậc nhất (1,5 điểm)", level: 1,
+    { id: "de-phuong-trinh", title: "Phần III · Câu 3 · Phương trình bậc nhất (1,5 điểm)", level: 1,
       desc: "<p>Đọc a và b nguyên trong đoạn [−1.000, 1.000], mỗi số một dòng. Giải ax + b = 0. In <code>Vô nghiệm</code>, <code>Vô số nghiệm</code>, hoặc <code>x = …</code> với đúng 5 chữ số thập phân và dấu chấm. Nghiệm bằng 0 in <code>x = 0.00000</code>.</p>",
       samples: [
         { in: "3\n2", out: "x = -0.66667" },
@@ -212,14 +221,36 @@ window.PRACTICE = {
                 Console.WriteLine("x = " + x.ToString("F5", CultureInfo.InvariantCulture));
             }
         }` },
-    { id: "de-hinh-chu-nhat", title: "Phần IV · Hình chữ nhật rỗng (2 điểm)", level: 2,
-      desc: "<p>Đọc chiều cao h và chiều rộng w (1 ≤ h, w ≤ 30), mỗi số một dòng. In h dòng, mỗi dòng đúng w ký tự. In <code>*</code> ở biên và dấu cách ở phần trong. Nếu h hoặc w bằng 1, mọi ô đều nằm trên biên.</p>",
-      samples: [{ in: "3\n5", out: "*****\n*   *\n*****" }],
+    { id: "de-qua-khuyen-mai", title: "Phần III · Câu 4 · Quà khuyến mãi (1,5 điểm)", level: 1,
+      desc: "<p>Đọc số vở khách mua n (0 ≤ n ≤ 10.000). Giá mỗi quyển là 18.000 đồng. Mỗi nhóm đủ 4 quyển được 1 túi. Mỗi quyển lẻ sau khi chia nhóm được 2 nhãn vở. In đúng ba dòng theo mẫu.</p>",
+      samples: [{ in: "11", out: "Thanh toán: 198000\nSố túi: 2\nSố nhãn: 6" }],
+      tests: [
+        { in: "0", out: "Thanh toán: 0\nSố túi: 0\nSố nhãn: 0" },
+        { in: "3", out: "Thanh toán: 54000\nSố túi: 0\nSố nhãn: 6" },
+        { in: "8", out: "Thanh toán: 144000\nSố túi: 2\nSố nhãn: 0" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                int n = int.Parse(Console.ReadLine());
+                int soTui = n / 4;
+                int soNhan = (n % 4) * 2;
+                Console.WriteLine($"Thanh toán: {n * 18000}");
+                Console.WriteLine($"Số túi: {soTui}");
+                Console.WriteLine($"Số nhãn: {soNhan}");
+            }
+        }` },
+    { id: "de-hinh-chu-nhat-dac", title: "Phần IV · Câu 5 · Hình chữ nhật đặc (2 điểm)", level: 1,
+      desc: "<p>Đọc chiều cao h và chiều rộng w (1 ≤ h, w ≤ 30), mỗi số một dòng. In đúng h dòng. Mỗi dòng gồm w dấu <code>*</code> liền nhau.</p>",
+      samples: [{ in: "3\n5", out: "*****\n*****\n*****" }],
       tests: [
         { in: "1\n4", out: "****" },
         { in: "4\n1", out: "*\n*\n*\n*" },
-        { in: "1\n1", out: "*" },
-        { in: "4\n3", out: "***\n* *\n* *\n***" }
+        { in: "1\n1", out: "*" }
       ],
       solution: C`
         using System;
@@ -231,18 +262,40 @@ window.PRACTICE = {
                 int h = int.Parse(Console.ReadLine());
                 int w = int.Parse(Console.ReadLine());
 
-                for (int i = 0; i < h; i++)
+                for (int hang = 0; hang < h; hang++)
                 {
-                    for (int j = 0; j < w; j++)
-                    {
-                        bool oBien = i == 0 || i == h - 1 || j == 0 || j == w - 1;
-                        Console.Write(oBien ? '*' : ' ');
-                    }
+                    for (int cot = 0; cot < w; cot++)
+                        Console.Write('*');
                     Console.WriteLine();
                 }
             }
         }` },
-    { id: "de-thong-ke-mang", title: "Phần V(a) · Hàm thống kê dãy số (1,5 điểm)", level: 2,
+    { id: "de-tam-giac-sao", title: "Phần IV · Câu 6 · Tam giác sao (2 điểm)", level: 2,
+      desc: "<p>Đọc chiều cao h (1 ≤ h ≤ 30). In h dòng, căn trái. Dòng thứ i (tính từ 1) có đúng i dấu <code>*</code> liền nhau.</p>",
+      samples: [{ in: "4", out: "*\n**\n***\n****" }],
+      tests: [
+        { in: "1", out: "*" },
+        { in: "2", out: "*\n**" },
+        { in: "5", out: "*\n**\n***\n****\n*****" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                int h = int.Parse(Console.ReadLine());
+
+                for (int hang = 1; hang <= h; hang++)
+                {
+                    for (int cot = 1; cot <= hang; cot++)
+                        Console.Write('*');
+                    Console.WriteLine();
+                }
+            }
+        }` },
+    { id: "de-thong-ke-mang", title: "Phần V · Câu 7 · Hàm thống kê dãy số (1,5 điểm)", level: 2,
       desc: "<p>Dòng 1 là n (1 ≤ n ≤ 100). Dòng 2 là n số nguyên trong [−10.000, 10.000], cách nhau bằng dấu cách. Viết hàm <code>ThongKe</code> để đếm và tính tổng riêng nhóm âm và nhóm dương. Bỏ qua số 0. In hai dòng theo mẫu. Với nhóm rỗng, cả số lượng lẫn tổng đều bằng 0.</p>",
       samples: [{ in: "6\n-4 0 2 -1 5 -2", out: "Âm: 3 -7\nDương: 2 7" }],
       tests: [
@@ -287,7 +340,7 @@ window.PRACTICE = {
                 Console.WriteLine($"Dương: {demDuong} {tongDuong}");
             }
         }` },
-    { id: "de-thong-ke-chuoi", title: "Phần V(b) · Phân loại ký tự (1,5 điểm)", level: 2,
+    { id: "de-thong-ke-chuoi", title: "Phần V · Câu 8 · Phân loại ký tự (1,5 điểm)", level: 2,
       desc: "<p>Đọc một dòng (có thể rỗng). Đếm chữ hoa, chữ thường và chữ số theo <code>char.IsUpper</code>, <code>char.IsLower</code> và <code>char.IsDigit</code>. Tính cả chữ tiếng Việt, bỏ qua khoảng trắng và dấu câu. In ba số đếm theo thứ tự trên, cách nhau một dấu cách.</p>",
       samples: [{ in: "UEH học C# 2026!", out: "4 3 4" }],
       tests: [
@@ -313,6 +366,61 @@ window.PRACTICE = {
                 }
 
                 Console.WriteLine($"{hoa} {thuong} {so}");
+            }
+        }` },
+    { id: "de-dien-ke", title: "Luyện thêm · Tính tiền điện theo đơn giá", level: 1,
+      desc: "<p>Đọc họ tên, chỉ số cũ và chỉ số mới, mỗi giá trị một dòng. Hai chỉ số là số nguyên từ 0 đến 1.000.000, chỉ số mới ≥ chỉ số cũ. Tính số kWh đã dùng và tiền điện với đơn giá giả định 2.000 đồng/kWh. In đúng ba dòng theo mẫu, tiền in dưới dạng số nguyên.</p>",
+      samples: [{ in: "Nguyễn An\n120\n158", out: "Khách hàng: Nguyễn An\nTiêu thụ: 38 kWh\nTiền điện: 76000 đồng" }],
+      tests: [
+        { in: "Hà Vy\n12\n12", out: "Khách hàng: Hà Vy\nTiêu thụ: 0 kWh\nTiền điện: 0 đồng" },
+        { in: "Trần Bình\n0\n1000000", out: "Khách hàng: Trần Bình\nTiêu thụ: 1000000 kWh\nTiền điện: 2000000000 đồng" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                string hoTen = Console.ReadLine();
+                int chiSoCu = int.Parse(Console.ReadLine());
+                int chiSoMoi = int.Parse(Console.ReadLine());
+                int tieuThu = chiSoMoi - chiSoCu;
+                long tien = tieuThu * 2000L;
+
+                Console.WriteLine($"Khách hàng: {hoTen}");
+                Console.WriteLine($"Tiêu thụ: {tieuThu} kWh");
+                Console.WriteLine($"Tiền điện: {tien} đồng");
+            }
+        }` },
+    { id: "de-hinh-chu-nhat", title: "Luyện thêm · Hình chữ nhật rỗng", level: 2,
+      desc: "<p>Đọc chiều cao h và chiều rộng w (1 ≤ h, w ≤ 30), mỗi số một dòng. In h dòng, mỗi dòng đúng w ký tự. In <code>*</code> ở biên và dấu cách ở phần trong. Nếu h hoặc w bằng 1, mọi ô đều nằm trên biên.</p>",
+      samples: [{ in: "3\n5", out: "*****\n*   *\n*****" }],
+      tests: [
+        { in: "1\n4", out: "****" },
+        { in: "4\n1", out: "*\n*\n*\n*" },
+        { in: "1\n1", out: "*" },
+        { in: "4\n3", out: "***\n* *\n* *\n***" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                int h = int.Parse(Console.ReadLine());
+                int w = int.Parse(Console.ReadLine());
+
+                for (int i = 0; i < h; i++)
+                {
+                    for (int j = 0; j < w; j++)
+                    {
+                        bool oBien = i == 0 || i == h - 1 || j == 0 || j == w - 1;
+                        Console.Write(oBien ? '*' : ' ');
+                    }
+                    Console.WriteLine();
+                }
             }
         }` },
     { id: "cau1", title: "Luyện thêm · Hàm xử lý số nguyên", level: 2,
