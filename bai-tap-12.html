@@ -17,8 +17,8 @@ const C = String.raw;
 window.PRACTICE = {
   lesson: 12,
   title: "Ôn cuối kỳ Cơ sở lập trình C#",
-  intro: "Lần vết và sửa lỗi với 12 câu trắc nghiệm. Khi làm <a href=\"buoi-12.html#11\">đề mô phỏng cuối kỳ theo nội dung học phần UEH</a>, dành <b>75 phút cho Câu 1–3</b>. Hai bài cuối dùng để luyện thêm ma trận và lọc số. Xem yêu cầu của giảng viên trên LMS để biết phạm vi và hình thức thi của lớp.",
-  codeNote: "Với Câu 1–3, viết chương trình Console dùng <code>class Program</code> và <code>static void Main</code>, tách các hàm theo đề. Chấm tự động kiểm tra đầu ra. Xem <a href=\"buoi-12.html#12\">thang điểm tự chấm</a> để rà lại cách viết hàm và thuật toán.",
+  intro: "Đề mô phỏng 75 phút gồm 5 phần theo cấu trúc tham khảo của một đề được sinh viên UEH chia sẻ. <a href=\"buoi-12.html#11\">Xem đề, thời gian và cách nộp</a>. Trắc nghiệm dưới đây dùng để khởi động trước khi bấm giờ.",
+  codeNote: "Năm bài đầu tương ứng Phần II, III, IV, V(a) và V(b). <a href=\"buoi-12.html#11\">Làm Phần I (mã giả) và V(c) (tệp tin)</a> bên ngoài trình chấm. Bài 6–10 là luyện thêm. Chấm tự động kiểm tra đầu ra. Xem lời giải trên slide để tự chấm thuật toán, định dạng và file nộp.",
   quiz: [
     { q: "Kết quả in ra?", run: true, mono: true,
       code: C`
@@ -155,7 +155,167 @@ window.PRACTICE = {
       why: "g, m, r đều xuất hiện 2 lần. Dùng <code>&gt;</code> ngặt nên giữ chữ cái đầu tiên theo bảng chữ cái đạt max: g." }
   ],
   problems: [
-    { id: "cau1", title: "Câu 1 · Hàm xử lý số nguyên (3 điểm)", level: 2,
+    { id: "de-dien-ke", title: "Phần II · Chỉ số điện kế (1,5 điểm)", level: 1,
+      desc: "<p>Đọc họ tên, chỉ số cũ và chỉ số mới, mỗi giá trị một dòng. Hai chỉ số là số nguyên từ 0 đến 1.000.000, chỉ số mới ≥ chỉ số cũ. Tính số kWh đã dùng và tiền điện với đơn giá giả định 2.000 đồng/kWh. In đúng ba dòng theo mẫu, tiền in dưới dạng số nguyên.</p>",
+      samples: [{ in: "Nguyễn An\n120\n158", out: "Khách hàng: Nguyễn An\nTiêu thụ: 38 kWh\nTiền điện: 76000 đồng" }],
+      tests: [
+        { in: "Hà Vy\n12\n12", out: "Khách hàng: Hà Vy\nTiêu thụ: 0 kWh\nTiền điện: 0 đồng" },
+        { in: "Trần Bình\n0\n1000000", out: "Khách hàng: Trần Bình\nTiêu thụ: 1000000 kWh\nTiền điện: 2000000000 đồng" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                string hoTen = Console.ReadLine();
+                int chiSoCu = int.Parse(Console.ReadLine());
+                int chiSoMoi = int.Parse(Console.ReadLine());
+                int tieuThu = chiSoMoi - chiSoCu;
+                long tien = tieuThu * 2000L;
+
+                Console.WriteLine($"Khách hàng: {hoTen}");
+                Console.WriteLine($"Tiêu thụ: {tieuThu} kWh");
+                Console.WriteLine($"Tiền điện: {tien} đồng");
+            }
+        }` },
+    { id: "de-phuong-trinh", title: "Phần III · Phương trình bậc nhất (1,5 điểm)", level: 1,
+      desc: "<p>Đọc a và b nguyên trong đoạn [−1.000, 1.000], mỗi số một dòng. Giải ax + b = 0. In <code>Vô nghiệm</code>, <code>Vô số nghiệm</code>, hoặc <code>x = …</code> với đúng 5 chữ số thập phân và dấu chấm. Nghiệm bằng 0 in <code>x = 0.00000</code>.</p>",
+      samples: [
+        { in: "3\n2", out: "x = -0.66667" },
+        { in: "0\n0", out: "Vô số nghiệm" }
+      ],
+      tests: [
+        { in: "0\n5", out: "Vô nghiệm" },
+        { in: "-4\n0", out: "x = 0.00000" },
+        { in: "-4\n5", out: "x = 1.25000" }
+      ],
+      solution: C`
+        using System;
+        using System.Globalization;
+
+        class Program
+        {
+            static void Main()
+            {
+                int a = int.Parse(Console.ReadLine());
+                int b = int.Parse(Console.ReadLine());
+
+                if (a == 0)
+                {
+                    Console.WriteLine(b == 0 ? "Vô số nghiệm" : "Vô nghiệm");
+                    return;
+                }
+
+                double x = b == 0 ? 0 : -(double)b / a;
+                Console.WriteLine("x = " + x.ToString("F5", CultureInfo.InvariantCulture));
+            }
+        }` },
+    { id: "de-hinh-chu-nhat", title: "Phần IV · Hình chữ nhật rỗng (2 điểm)", level: 2,
+      desc: "<p>Đọc chiều cao h và chiều rộng w (1 ≤ h, w ≤ 30), mỗi số một dòng. In h dòng, mỗi dòng đúng w ký tự. In <code>*</code> ở biên và dấu cách ở phần trong. Nếu h hoặc w bằng 1, mọi ô đều nằm trên biên.</p>",
+      samples: [{ in: "3\n5", out: "*****\n*   *\n*****" }],
+      tests: [
+        { in: "1\n4", out: "****" },
+        { in: "4\n1", out: "*\n*\n*\n*" },
+        { in: "1\n1", out: "*" },
+        { in: "4\n3", out: "***\n* *\n* *\n***" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                int h = int.Parse(Console.ReadLine());
+                int w = int.Parse(Console.ReadLine());
+
+                for (int i = 0; i < h; i++)
+                {
+                    for (int j = 0; j < w; j++)
+                    {
+                        bool oBien = i == 0 || i == h - 1 || j == 0 || j == w - 1;
+                        Console.Write(oBien ? '*' : ' ');
+                    }
+                    Console.WriteLine();
+                }
+            }
+        }` },
+    { id: "de-thong-ke-mang", title: "Phần V(a) · Hàm thống kê dãy số (1,5 điểm)", level: 2,
+      desc: "<p>Dòng 1 là n (1 ≤ n ≤ 100). Dòng 2 là n số nguyên trong [−10.000, 10.000], cách nhau bằng dấu cách. Viết hàm <code>ThongKe</code> để đếm và tính tổng riêng nhóm âm và nhóm dương. Bỏ qua số 0. In hai dòng theo mẫu. Với nhóm rỗng, cả số lượng lẫn tổng đều bằng 0.</p>",
+      samples: [{ in: "6\n-4 0 2 -1 5 -2", out: "Âm: 3 -7\nDương: 2 7" }],
+      tests: [
+        { in: "1\n0", out: "Âm: 0 0\nDương: 0 0" },
+        { in: "3\n-1 -2 -3", out: "Âm: 3 -6\nDương: 0 0" },
+        { in: "2\n10000 10000", out: "Âm: 0 0\nDương: 2 20000" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void ThongKe(int[] a, out int demAm, out int tongAm,
+                                           out int demDuong, out int tongDuong)
+            {
+                demAm = tongAm = demDuong = tongDuong = 0;
+                foreach (int x in a)
+                {
+                    if (x < 0)
+                    {
+                        demAm++;
+                        tongAm += x;
+                    }
+                    else if (x > 0)
+                    {
+                        demDuong++;
+                        tongDuong += x;
+                    }
+                }
+            }
+
+            static void Main()
+            {
+                int n = int.Parse(Console.ReadLine());
+                string[] tokens = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                int[] a = new int[n];
+                for (int i = 0; i < n; i++)
+                    a[i] = int.Parse(tokens[i]);
+
+                ThongKe(a, out int demAm, out int tongAm, out int demDuong, out int tongDuong);
+                Console.WriteLine($"Âm: {demAm} {tongAm}");
+                Console.WriteLine($"Dương: {demDuong} {tongDuong}");
+            }
+        }` },
+    { id: "de-thong-ke-chuoi", title: "Phần V(b) · Phân loại ký tự (1,5 điểm)", level: 2,
+      desc: "<p>Đọc một dòng (có thể rỗng). Đếm chữ hoa, chữ thường và chữ số theo <code>char.IsUpper</code>, <code>char.IsLower</code> và <code>char.IsDigit</code>. Tính cả chữ tiếng Việt, bỏ qua khoảng trắng và dấu câu. In ba số đếm theo thứ tự trên, cách nhau một dấu cách.</p>",
+      samples: [{ in: "UEH học C# 2026!", out: "4 3 4" }],
+      tests: [
+        { in: "", out: "0 0 0" },
+        { in: "Đà Nẵng, 9 giờ", out: "2 7 1" },
+        { in: "!? -", out: "0 0 0" }
+      ],
+      solution: C`
+        using System;
+
+        class Program
+        {
+            static void Main()
+            {
+                string s = Console.ReadLine() ?? "";
+                int hoa = 0, thuong = 0, so = 0;
+
+                foreach (char c in s)
+                {
+                    if (char.IsUpper(c)) hoa++;
+                    else if (char.IsLower(c)) thuong++;
+                    else if (char.IsDigit(c)) so++;
+                }
+
+                Console.WriteLine($"{hoa} {thuong} {so}");
+            }
+        }` },
+    { id: "cau1", title: "Luyện thêm · Hàm xử lý số nguyên", level: 2,
       desc: "<p>Nhập một số nguyên n (1 ≤ n ≤ 10.000). Viết các hàm <code>TongChuSo</code>, <code>LaSNT</code> và <code>LaHoanHao</code>. Số hoàn hảo lớn hơn 1 và bằng tổng các ước dương nhỏ hơn chính nó.</p><p>In 3 dòng theo thứ tự:</p><ul><li><code>Tổng chữ số: …</code></li><li><code>Là số nguyên tố</code> hoặc <code>Không là số nguyên tố</code></li><li><code>Số hoàn hảo nhỏ hơn n: …</code> (tăng dần, cách nhau bằng dấu cách) hoặc <code>Số hoàn hảo nhỏ hơn n: Không có</code></li></ul>",
       samples: [{ in: "1000", out: "Tổng chữ số: 1\nKhông là số nguyên tố\nSố hoàn hảo nhỏ hơn n: 6 28 496" }],
       tests: ["1", "2", "6", "29", "49", "10000"],
@@ -202,7 +362,7 @@ window.PRACTICE = {
                 Console.WriteLine("Số hoàn hảo nhỏ hơn n: " + (hh == "" ? "Không có" : hh));
             }
         }` },
-    { id: "cau2", title: "Câu 2 · Mảng một chiều (4 điểm)", level: 3,
+    { id: "cau2", title: "Luyện thêm · Sắp xếp và xóa phần tử", level: 3,
       desc: "<p>Dòng 1 gồm n (1 ≤ n ≤ 100). Dòng 2 gồm n số nguyên trong đoạn [−10.000, 10.000]. Dòng 3 gồm số nguyên x. Hoàn thành <code>TongLe</code>, <code>ViTriMaxCuoi</code>, <code>SapXepGiam</code> và <code>XoaX</code>. Tự cài đặt sắp xếp và cập nhật độ dài logic bằng <code>ref int n</code> sau khi xóa.</p><p>In 4 dòng theo thứ tự:</p><ul><li><code>Tổng lẻ: …</code> (tổng các phần tử lẻ)</li><li><code>Vị trí max cuối: …</code> (chỉ số cuối của giá trị lớn nhất trong mảng ban đầu, tính từ 0)</li><li><code>Giảm dần: …</code> (mảng sau khi sắp giảm dần)</li><li><code>Sau khi xóa x: …</code> (mảng giảm dần sau khi xóa mọi phần tử bằng x), hoặc <code>Sau khi xóa x: Mảng rỗng</code></li></ul>",
       samples: [{ in: "6\n5 -3 8 2 8 5\n5", out: "Tổng lẻ: 7\nVị trí max cuối: 4\nGiảm dần: 8 8 5 5 2 -3\nSau khi xóa x: 8 8 2 -3" }],
       tests: ["1\n4\n4", "4\n1 1 1 1\n2", "5\n-1 -7 -3 -1 -7\n-7", "3\n2 0 -4\n0"],
@@ -317,7 +477,7 @@ window.PRACTICE = {
                 Console.WriteLine($"Sau khi xóa x: {Xuat(a, n)}");
             }
         }` },
-    { id: "cau3", title: "Câu 3 · Xử lý họ tên (3 điểm)", level: 2,
+    { id: "cau3", title: "Luyện thêm · Chuẩn hóa họ tên", level: 2,
       desc: "<p>Đọc một dòng họ tên. Viết hàm <code>ChuanHoa</code> để bỏ khoảng trắng ở hai đầu, gom khoảng trắng giữa các từ thành một dấu cách, viết hoa chữ đầu mỗi từ và viết thường phần còn lại.</p><p>In 3 dòng theo thứ tự: họ tên đã chuẩn hóa, <code>Số từ: …</code>, <code>Họ: …, Tên: …</code> (từ đầu và từ cuối). Nếu đầu vào chỉ có một từ, dùng từ đó cho cả họ và tên. Nếu dòng trống hoặc toàn khoảng trắng, chỉ in <code>Chuỗi rỗng</code>.</p>",
       samples: [{ in: "  trẦN   thị  thu  HÀ  ", out: "Trần Thị Thu Hà\nSố từ: 4\nHọ: Trần, Tên: Hà" }, { in: "   ", out: "Chuỗi rỗng" }],
       tests: ["an", "NGUYEN\tvan   b", ""],
@@ -349,7 +509,7 @@ window.PRACTICE = {
                 Console.WriteLine($"Họ: {tu[0]}, Tên: {tu[tu.Length - 1]}");
             }
         }` },
-    { id: "cau4", title: "Đề luyện · Ma trận", level: 3,
+    { id: "cau4", title: "Luyện thêm · Ma trận", level: 3,
       desc: "<p>Dòng 1 gồm m và n (1 ≤ m, n ≤ 20). Mỗi dòng trong m dòng tiếp theo gồm n số nguyên trong [−10.000, 10.000]. In:</p><ul><li><code>Dòng tổng lớn nhất: k</code> (đánh số từ 1, bằng nhau chọn dòng trước)</li><li><code>Số nguyên tố: …</code> (số phần tử là số nguyên tố)</li><li>Ma trận sau khi <b>sắp xếp tăng dần từng cột</b> (m dòng, số cách nhau 1 dấu cách)</li></ul>",
       samples: [{ in: "3 3\n7 2 9\n1 8 4\n5 6 3", out: "Dòng tổng lớn nhất: 1\nSố nguyên tố: 4\n1 2 3\n5 6 4\n7 8 9" }],
       tests: ["1 1\n2", "2 3\n-1 0 1\n4 4 4", "3 2\n10 11\n13 12\n10 17", "2 3\n-3 -1 -2\n-4 -1 -1"],
@@ -395,7 +555,7 @@ window.PRACTICE = {
                 }
             }
         }` },
-    { id: "cau5", title: "Đề luyện · Lọc số trong đoạn", level: 2,
+    { id: "cau5", title: "Luyện thêm · Lọc số trong đoạn", level: 2,
       desc: "<p>Nhập hai số nguyên a, b (−10.000 ≤ a ≤ b ≤ 10.000, b − a ≤ 1.000, mỗi số một dòng). In các số trong đoạn [a, b] vừa <b>chia hết cho 3</b> vừa có <b>tổng chữ số chẵn</b> (cách nhau dấu cách), dòng sau in <code>TB = …</code> (2 chữ số thập phân). Nếu không có số nào in <code>Không có</code>. Với số âm, tính tổng chữ số của giá trị tuyệt đối.</p>",
       samples: [{ in: "10\n40", out: "15 24 33 39\nTB = 27.75" }, { in: "1\n2", out: "Không có" }],
       tests: ["0\n0", "-20\n20", "100\n130"],

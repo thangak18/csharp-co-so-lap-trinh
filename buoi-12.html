@@ -15,7 +15,7 @@
 <section class="slide cover">
   <div class="badge"><span class="dot"></span>Cơ sở lập trình C# · Buổi 12</div>
   <h1>Ôn tập <em>cuối kỳ</em><br>Cơ sở lập trình C#</h1>
-  <p class="sub">Lần vết, sửa lỗi và luyện viết chương trình Console theo nội dung học phần UEH.</p>
+  <p class="sub">Luyện mã giả, chương trình Console và quy cách nộp bài theo cấu trúc đề cuối kỳ tham khảo.</p>
   <div class="meta"><span>⏱ 75 phút làm đề mô phỏng</span><span>📝 Đáp án và thang điểm tự chấm</span></div>
   <div class="big-num">12</div>
 </section>
@@ -50,7 +50,7 @@
         <ul><li>Mảng 1 chiều</li><li>Tìm kiếm, sắp xếp</li><li>Mảng 2 chiều</li><li>Chuỗi, tệp tin</li></ul>
       </div>
     </div>
-    <div class="callout small" style="margin-top:14px">Đề mô phỏng tập trung vào số nguyên, hàm, mảng một chiều và chuỗi. Luyện thêm mảng hai chiều và tệp tin ở cuối buổi. Xem thông báo trên LMS để biết phạm vi và hình thức thi của lớp. <a href="https://tuyensinh.ueh.edu.vn/de-cuong-chi-tiet?deCuongId=59">Mô tả học phần UEH · INF509005</a></div>
+    <div class="callout small" style="margin-top:14px">Đề mô phỏng gồm biểu diễn thuật toán, nhập xuất, rẽ nhánh, vòng lặp và xử lý mảng, chuỗi, hàm, tệp tin. Luyện thêm ma trận ở cuối buổi. Xem thông báo trên LMS để biết phạm vi và hình thức thi của lớp. <a href="https://tuyensinh.ueh.edu.vn/de-cuong-chi-tiet?deCuongId=59">Mô tả học phần UEH · INF509005</a></div>
   </div>
 </section>
 
@@ -256,204 +256,188 @@
 <section class="slide divider">
   <div class="num">DẠNG 3</div>
   <h2>Đề mô phỏng cuối kỳ</h2>
-  <p>75 phút tự luyện · 3 câu lập trình Console · Thang điểm tự chấm 10</p>
+  <p>75 phút · 5 phần · Mã giả, lập trình C# và nộp bài kèm minh chứng</p>
 </section>
 
 <section class="slide" id="11">
-  <header class="s-head"><span class="kicker k-hw">Đề mô phỏng · 75 phút</span><h2>Luyện cuối kỳ Cơ sở lập trình C#</h2></header>
+  <header class="s-head"><span class="kicker k-hw">Đề mô phỏng · 75 phút · 10 điểm</span><h2>Luyện cuối kỳ Cơ sở lập trình C#</h2></header>
   <div class="s-body">
-    <p class="small">Mỗi câu là một chương trình Console độc lập, dùng <code>class Program</code> và <code>static void Main</code>. Dữ liệu vào hợp lệ theo các ràng buộc bên dưới. Đề tự luyện dựa trên <a href="https://tuyensinh.ueh.edu.vn/de-cuong-chi-tiet?deCuongId=59">mô tả học phần INF509005 của UEH</a>.</p>
-    <div class="ex"><div class="ex-h"><b>Câu 1 · 3 điểm</b><span class="lvl l1">Vòng lặp và hàm</span></div>
-      <p>Đọc n (1 ≤ n ≤ 10.000). Viết <code>TongChuSo</code>, <code>LaSNT</code> và <code>LaHoanHao</code>. In tổng chữ số, kết luận về tính nguyên tố và các số hoàn hảo nhỏ hơn n theo thứ tự tăng. Nếu danh sách trống, in <code>Không có</code> sau nhãn kết quả.</p>
+    <div class="cols">
+      <div>
+        <div class="ex">
+          <div class="ex-h"><b>I. Biểu diễn thuật toán</b><span class="lvl l1">1 điểm</span></div>
+          <p>Viết mã giả hoặc vẽ lưu đồ giải <code>ax² + bx + c = 0</code> với a, b, c thực. Xử lý cả a = 0, phương trình vô nghiệm, vô số nghiệm, nghiệm kép và hai nghiệm phân biệt.</p>
+        </div>
+        <div class="ex">
+          <div class="ex-h"><b>II. Nhập, xuất và tính toán</b><span class="lvl l1">1,5 điểm</span></div>
+          <p>Đọc tên khách, chỉ số điện cũ và mới. Chỉ số mới ≥ chỉ số cũ. In tên, lượng kWh tiêu thụ và tiền điện với đơn giá giả định 2.000 đồng/kWh.</p>
+        </div>
+        <div class="ex">
+          <div class="ex-h"><b>III. Rẽ nhánh</b><span class="lvl l2">1,5 điểm</span></div>
+          <p>Đọc hai hệ số nguyên a, b và giải <code>ax + b = 0</code>. In nghiệm với 5 chữ số sau dấu chấm hoặc thông báo vô nghiệm, vô số nghiệm.</p>
+        </div>
+      </div>
+      <div>
+        <div class="ex">
+          <div class="ex-h"><b>IV. Cấu trúc lặp</b><span class="lvl l2">2 điểm</span></div>
+          <p>Đọc chiều cao và chiều rộng, mỗi số từ 1 đến 30. In hình chữ nhật rỗng, dùng <code>*</code> ở viền và dấu cách bên trong. Xử lý cả hình một hàng hoặc một cột.</p>
+        </div>
+        <div class="ex">
+          <div class="ex-h"><b>V. Mảng, chuỗi, hàm và tệp tin</b><span class="lvl l3">4 điểm</span></div>
+          <p>a) Viết hàm đếm và tính tổng riêng nhóm âm và nhóm dương trong mảng (1,5đ).</p>
+          <p>b) Đếm chữ hoa, chữ thường và chữ số trong một dòng (1,5đ).</p>
+          <p>c) Đọc <code>dulieu.txt</code>, mỗi dòng một số nguyên hoặc dòng trống. Ghi các số dương theo thứ tự ban đầu vào <code>ketqua.txt</code>, mỗi số một dòng. In số lượng đã ghi (1đ).</p>
+        </div>
+      </div>
     </div>
-    <div class="ex"><div class="ex-h"><b>Câu 2 · 4 điểm</b><span class="lvl l2">Mảng một chiều</span></div>
-      <p>Đọc n (1 ≤ n ≤ 100), một dòng gồm n số nguyên trong [−10.000, 10.000], rồi x ở dòng cuối. Dùng <code>TongLe</code> và <code>ViTriMaxCuoi</code> để in tổng số lẻ và chỉ số cuối của max trong mảng gốc (từ 0). Tự cài <code>SapXepGiam</code> rồi in mảng. Gọi <code>XoaX</code> để xóa mọi x, cập nhật n bằng <code>ref</code> và in mảng còn lại hoặc <code>Mảng rỗng</code>.</p>
+    <div class="callout small">
+      <a href="bai-tap-12.html#code">Dữ liệu vào/ra và bài chấm tự động</a> · <a href="#12">Đáp án</a> · <a href="#15">Cách nộp bài</a><br>
+      Cấu trúc 5 phần theo <a href="https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/he-thong-thong-tin-quan-ly-inf/de-thi-cuoi-ky-co-so-lap-trinh-75-phut/140330332">bản đề 75 phút do sinh viên chia sẻ</a>. Bản tự luyện dùng C# theo <a href="https://tuyensinh.ueh.edu.vn/de-cuong-chi-tiet?deCuongId=59">mô tả học phần INF509005</a> và có thang điểm tự chấm. Xem LMS để biết yêu cầu thi của lớp.
     </div>
-    <div class="ex"><div class="ex-h"><b>Câu 3 · 3 điểm</b><span class="lvl l3">Chuỗi</span></div>
-      <p>Đọc một dòng họ tên. Dùng <code>ChuanHoa</code> để bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ và viết thường phần còn lại. In họ tên, số từ, họ (từ đầu) và tên (từ cuối). Nếu chỉ có một từ, dùng cho cả họ và tên. Nếu dòng trống hoặc toàn khoảng trắng, chỉ in <code>Chuỗi rỗng</code>.</p>
-    </div>
-    <div class="callout small"><a href="bai-tap-12.html#code">Xem định dạng vào/ra, ví dụ và làm Câu 1–3</a> · <a href="#12">Đáp án và thang điểm tự chấm</a></div>
   </div>
 </section>
 
 <section class="slide" id="12">
-  <header class="s-head"><span class="kicker k-ex">Đáp án · Câu 1</span><h2>Hàm xử lý số nguyên</h2></header>
+  <header class="s-head"><span class="kicker k-ex">Đáp án · Phần I</span><h2>Mã giả giải phương trình bậc hai</h2></header>
   <div class="s-body">
-    <div class="callout small"><b>Tự chấm (3 điểm).</b> Tổng chữ số 1đ · Kiểm tra nguyên tố 1đ · Liệt kê số hoàn hảo theo đúng giới hạn 1đ.</div>
     <div class="cols">
+      <div class="code sm"><pre><code class="hljs language-plaintext">ĐỌC a, b, c
+NẾU a = 0:
+    NẾU b ≠ 0: IN nghiệm −c/b
+    NGƯỢC LẠI NẾU c = 0: IN vô số nghiệm
+    NGƯỢC LẠI: IN vô nghiệm
+NGƯỢC LẠI:
+    Δ ← b² − 4ac
+    NẾU Δ &lt; 0: IN vô nghiệm
+    NGƯỢC LẠI NẾU Δ = 0: IN nghiệm kép −b/(2a)
+    NGƯỢC LẠI:
+        IN (−b − √Δ)/(2a), (−b + √Δ)/(2a)</code></pre></div>
       <div>
-        <script type="text/x-csharp" data-size="sm" data-file="Các hàm trong Program.cs">
-          static int TongChuSo(int n)
-          {
-              int tong = 0;
-              while (n > 0)
-              {
-                  tong += n % 10;
-                  n /= 10;
-              }
-              return tong;
-          }
-
-          static bool LaSNT(int n)
-          {
-              if (n < 2) return false;
-              for (int i = 2; i * i <= n; i++) if (n % i == 0) return false;
-              return true;
-          }
-
-          static bool LaHoanHao(int n)
-          {
-              if (n < 2) return false;
-              int tong = 0;
-              for (int uoc = 1; uoc <= n / 2; uoc++)
-                  if (n % uoc == 0) tong += uoc;
-              return tong == n;
-          }
-        </script>
-      </div>
-      <div>
-        <script type="text/x-csharp" data-size="sm" data-file="Các hàm trong Program.cs">
-          static void Main(string[] args)
-          {
-              int n = int.Parse(Console.ReadLine());
-              Console.WriteLine($"Tổng chữ số: {TongChuSo(n)}");
-              Console.WriteLine(LaSNT(n) ? "Là số nguyên tố" : "Không là số nguyên tố");
-              string hh = "";
-              for (int i = 2; i < n; i++)
-                  if (LaHoanHao(i)) hh += (hh == "" ? "" : " ") + i;
-              Console.WriteLine("Số hoàn hảo nhỏ hơn n: " + (hh == "" ? "Không có" : hh));
-          }
-        </script>
-        <p class="small"><b>Ca biên.</b> Với <code>n = 6</code>, danh sách rỗng vì đề yêu cầu số hoàn hảo <em>nhỏ hơn</em> n. Với <code>n = 1</code>, hàm nguyên tố trả về false.</p>
+        <h3>Ca để lần vết</h3>
+        <ul class="small">
+          <li>(0, 0, 0) → vô số nghiệm.</li>
+          <li>(0, 0, 1) → vô nghiệm.</li>
+          <li>(0, 2, −4) → một nghiệm 2.</li>
+          <li>(1, 0, 1) → vô nghiệm.</li>
+          <li>(1, −2, 1) → nghiệm kép 1.</li>
+          <li>(1, −3, 2) → hai nghiệm 1 và 2.</li>
+        </ul>
+        <div class="callout small"><b>Tự chấm 1 điểm.</b> Xử lý đúng a = 0 (0,5đ) và cả ba trường hợp của Δ (0,5đ).</div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="slide" id="13">
-  <header class="s-head"><span class="kicker k-ex">Đáp án · Câu 2</span><h2>Duyệt, sắp xếp và xóa phần tử</h2></header>
+  <header class="s-head"><span class="kicker k-ex">Đáp án · Phần II–IV</span><h2>Tính toán, rẽ nhánh và lặp lồng</h2></header>
   <div class="s-body">
-    <div class="callout small"><b>Tự chấm (4 điểm).</b> Tổng lẻ 1đ · Max cuối 1đ · Tự cài sắp xếp 1đ · Xóa mọi x và cập nhật n 1đ.</div>
-    <div class="cols">
+    <div class="cols c3">
       <div>
-        <script type="text/x-csharp" data-size="sm" data-file="Các hàm trong Program.cs">
-          static int TongLe(int[] a, int n)
-          {
-              int tong = 0;
-              for (int i = 0; i < n; i++)
-                  if (a[i] % 2 != 0) tong += a[i];
-              return tong;
-          }
-
-          static int ViTriMaxCuoi(int[] a, int n)
-          {
-              int vt = 0;
-              for (int i = 1; i < n; i++) if (a[i] >= a[vt]) vt = i;
-              return vt;
-          }
+        <h3>II. Chỉ số điện</h3>
+        <p class="small">Giữ nguyên họ tên đọc bằng <code>ReadLine()</code>. Dùng chỉ số mới trừ chỉ số cũ, rồi nhân với 2.000.</p>
+        <script type="text/x-out">
+          Khách hàng: Nguyễn An
+          Tiêu thụ: 38 kWh
+          Tiền điện: 76000 đồng
         </script>
-        <p class="small">Dùng <code>&gt;=</code> để giữ chỉ số max cuối. Tính chỉ số này trước khi sắp xếp. Điều kiện <code>% 2 != 0</code> nhận cả số lẻ âm.</p>
+        <p class="small">Chỉ số mẫu 120 và 158. Thử thêm trường hợp hai chỉ số bằng nhau.</p>
+        <p class="small"><b>Tự chấm 1,5đ.</b> Đọc đúng dữ liệu, tính đúng và in đúng mẫu, mỗi phần 0,5đ.</p>
       </div>
       <div>
-        <script type="text/x-csharp" data-size="sm" data-file="Các hàm trong Program.cs">
-          static void SapXepGiam(int[] a, int n)
-          {
-              for (int i = 0; i < n - 1; i++)
-                  for (int j = i + 1; j < n; j++)
-                      if (a[j] > a[i])
-                      {
-                          int tam = a[i];
-                          a[i] = a[j];
-                          a[j] = tam;
-                      }
-          }
-
-          static void XoaX(int[] a, ref int n, int x)
-          {
-              int k = 0;
-              for (int i = 0; i < n; i++)
-                  if (a[i] != x) a[k++] = a[i];
-              n = k;
-          }
+        <h3>III. Phương trình bậc nhất</h3>
+        <p class="small">Nếu a = 0, xét b để phân biệt vô nghiệm và vô số nghiệm. Nếu a ≠ 0, chia theo kiểu thực và dùng <code>F5</code>.</p>
+        <script type="text/x-out">
+          x = -0.66667
         </script>
-        <p class="small">Sau khi xóa, chỉ xuất <code>n</code> phần tử đầu. Kiểm tra ca x không xuất hiện và ca toàn bộ phần tử bằng x.</p>
+        <p class="small">Hệ số mẫu a = 3, b = 2. Thử a = 0 với b = 0 và b = 5.</p>
+        <p class="small"><b>Tự chấm 1,5đ.</b> Hai trường hợp suy biến, nghiệm theo phép chia thực và định dạng, mỗi phần 0,5đ.</p>
+      </div>
+      <div>
+        <h3>IV. In hình</h3>
+        <p class="small">Lặp theo hàng rồi đến cột. Một ô thuộc viền nếu nó ở hàng đầu, hàng cuối, cột đầu hoặc cột cuối.</p>
+        <script type="text/x-out">
+          *****
+          *   *
+          *****
+        </script>
+        <p class="small">Kích thước mẫu 3 × 5. Thử thêm 1 × 4 và 4 × 1.</p>
+        <p class="small"><b>Tự chấm 2đ.</b> Đúng kích thước (0,5đ), đúng viền và phần rỗng (1đ), đúng ca một hàng hoặc một cột (0,5đ).</p>
       </div>
     </div>
-    <p class="small"><a href="bai-tap-12.html#code">Xem chương trình đầy đủ và ví dụ trên trang bài tập</a></p>
+    <p class="small"><a href="bai-tap-12.html#code">Mở chương trình C# mẫu và chấm thử</a></p>
   </div>
 </section>
 
 <section class="slide" id="14">
-  <header class="s-head"><span class="kicker k-ex">Đáp án · Câu 3</span><h2>Chuẩn hóa và tách họ tên</h2></header>
+  <header class="s-head"><span class="kicker k-ex">Đáp án · Phần V</span><h2>Thống kê dãy, phân loại ký tự và lọc tệp</h2></header>
   <div class="s-body">
-    <div class="callout small"><b>Tự chấm (3 điểm).</b> Hàm chuẩn hóa 1,5đ · Đếm từ 0,5đ · Tách họ và tên 0,5đ · Xử lý dòng rỗng 0,5đ.</div>
     <div class="cols">
       <div>
-        <script type="text/x-csharp" data-size="sm" data-file="Các hàm trong Program.cs">
-          static string ChuanHoa(string s)
-          {
-              string[] tu = s.ToLowerInvariant()
-                             .Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
-              for (int i = 0; i < tu.Length; i++)
-                  tu[i] = char.ToUpperInvariant(tu[i][0]) + tu[i].Substring(1);
-              return string.Join(" ", tu);
-          }
-
-          static void Main(string[] args)
-          {
-              string hoTen = ChuanHoa(Console.ReadLine() ?? "");
-              if (hoTen.Length == 0)
-              {
-                  Console.WriteLine("Chuỗi rỗng");
-                  return;
-              }
-              string[] tu = hoTen.Split(' ');
-              Console.WriteLine(hoTen);
-              Console.WriteLine($"Số từ: {tu.Length}");
-              Console.WriteLine($"Họ: {tu[0]}, Tên: {tu[tu.Length - 1]}");
-          }
-        </script>
+        <h3>V(a). Hàm thống kê (1,5đ)</h3>
+        <p class="small">Khởi tạo bốn biến đếm và tổng bằng 0. Duyệt mảng một lượt, dùng hai nhánh <code>x &lt; 0</code> và <code>x &gt; 0</code>. Trả kết quả bằng tham số <code>out</code>.</p>
+        <p class="small">Tự chấm 0,5đ cho hàm riêng và 0,5đ cho mỗi nhóm. Với mảng chỉ chứa 0, cả hai nhóm đều có số lượng và tổng bằng 0.</p>
+        <h3>V(b). Ký tự (1,5đ)</h3>
+        <p class="small">Duyệt chuỗi bằng <code>foreach</code>. Gọi <code>char.IsUpper</code>, <code>char.IsLower</code>, <code>char.IsDigit</code>. Tự chấm 0,5đ cho mỗi số đếm. Dòng rỗng cho kết quả <code>0 0 0</code>.</p>
+        <h3>V(c). Tệp tin (1đ)</h3>
+        <p class="small">Đặt <code>dulieu.txt</code> trong thư mục làm việc khi chạy. Nếu tệp có ba dòng lần lượt là <code>-4</code>, <code>7</code>, <code>2</code>, tệp đích chứa hai dòng <code>7</code> và <code>2</code>, Console in <code>2</code>.</p>
+        <p class="small">Tự chấm 0,5đ cho phần đọc và lọc, 0,5đ cho tệp đích đúng thứ tự và số lượng in ra đúng.</p>
       </div>
       <div>
-        <h3>Ví dụ</h3>
-        <script type="text/x-out">
-          {{  trẦN   thị  thu  HÀ  }}
-          Trần Thị Thu Hà
-          Số từ: 4
-          Họ: Trần, Tên: Hà
+        <script type="text/x-csharp" data-size="sm" data-file="Bai_6.cs">
+          using System;
+          using System.IO;
+
+          class Program
+          {
+              static void Main()
+              {
+                  int dem = 0;
+                  using (var writer = new StreamWriter("ketqua.txt"))
+                  {
+                      foreach (string dong in File.ReadLines("dulieu.txt"))
+                      {
+                          if (string.IsNullOrWhiteSpace(dong)) continue;
+                          int so = int.Parse(dong);
+                          if (so > 0)
+                          {
+                              writer.WriteLine(so);
+                              dem++;
+                          }
+                      }
+                  }
+                  Console.WriteLine(dem);
+              }
+          }
         </script>
-        <p class="small">Truyền <code>(char[])null</code> để <code>Split</code> tách theo khoảng trắng, gồm cả tab. Với đầu vào <code>an</code>, dòng cuối phải là <code>Họ: An, Tên: An</code>.</p>
-        <div class="callout small">Các điểm trên là tiêu chí tự chấm. Trang bài tập kiểm tra đầu ra, còn khi tự chấm cần xem cả cấu trúc hàm và thuật toán.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="slide">
-  <header class="s-head"><span class="kicker">Làm đề</span><h2>Chia thời gian và kiểm thử</h2></header>
+<section class="slide" id="15">
+  <header class="s-head"><span class="kicker">Làm đề</span><h2>Canh giờ và chuẩn bị thư mục nộp</h2></header>
   <div class="s-body">
     <div class="cols">
       <div>
-        <h3>Gợi ý cho đề mô phỏng (75 phút)</h3>
+        <h3>Gợi ý chia 75 phút</h3>
         <table class="tbl small">
-          <tr><th>Giai đoạn</th><th>Thời gian</th></tr>
-          <tr><td>Đọc toàn bộ đề, đánh dấu câu dễ</td><td>5 phút</td></tr>
-          <tr><td>Câu 1 · Số nguyên</td><td>15 phút</td></tr>
-          <tr><td>Câu 2 · Mảng một chiều</td><td>25 phút</td></tr>
-          <tr><td>Câu 3 · Chuỗi</td><td>20 phút</td></tr>
-          <tr><td>Chạy test, rà soát, lưu bài</td><td>10 phút</td></tr>
+          <tr><th>Việc cần làm</th><th>Thời gian</th></tr>
+          <tr><td>Đọc đề và chuẩn bị file</td><td>5 phút</td></tr>
+          <tr><td>Phần I · Mã giả</td><td>8 phút</td></tr>
+          <tr><td>Phần II–III · Nhập xuất và rẽ nhánh</td><td>15 phút</td></tr>
+          <tr><td>Phần IV · Lặp lồng</td><td>12 phút</td></tr>
+          <tr><td>Phần V · Mảng, chuỗi, tệp tin</td><td>25 phút</td></tr>
+          <tr><td>Chạy lại, chụp minh chứng và rà file</td><td>10 phút</td></tr>
         </table>
       </div>
       <div>
-        <h3>Kiểm tra trước khi nộp</h3>
-        <ul class="goals small">
-          <li>Chương trình biên dịch được, không còn lỗi đỏ.</li>
-          <li>Đặt tên hàm, biến <strong>đúng như đề yêu cầu</strong>.</li>
-          <li>Đã thử dữ liệu hợp lệ ở biên. Với đề này, thử n = 1, số lẻ âm, max trùng, xóa hết mảng và dòng họ tên trống.</li>
-          <li>Không còn phép chia nguyên ngoài ý muốn.</li>
-          <li>Vòng lặp mảng dùng <code>&lt; Length</code> (hoặc <code>&lt; n</code>).</li>
-          <li>Đã lưu file đúng tên, đúng thư mục theo quy định.</li>
+        <h3>Quy cách nộp của đề mô phỏng</h3>
+        <ul class="small">
+          <li>Đặt họ tên, MSSV và lời giải Phần I trong một file Word. Thêm ảnh màn hình mã và kết quả cho từng bài đã chạy.</li>
+          <li>Lưu <code>Bai_1.cs</code> đến <code>Bai_6.cs</code> theo thứ tự Phần II, III, IV, V(a), V(b), V(c). Chạy mỗi bài như một chương trình Console riêng.</li>
+          <li>Gom Word, các file <code>.cs</code>, <code>dulieu.txt</code> và <code>ketqua.txt</code> vào cùng thư mục.</li>
         </ul>
+        <p class="small">Bản tham khảo có hướng dẫn gom Word, file dữ liệu và mã nguồn. Tên tệp ở trên dùng để tập nộp theo đề mô phỏng. <a href="https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/he-thong-thong-tin-quan-ly-inf/de-thi-cuoi-ky-co-so-lap-trinh-75-phut/140330332">Xem bản tham khảo</a></p>
       </div>
     </div>
   </div>
