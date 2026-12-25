@@ -26,13 +26,25 @@
 .exam-question h4 { margin: 0 0 8px; }
 .exam-question p { margin: 0 0 12px; line-height: 1.65; }
 .exam-question .sample { margin-bottom: 12px; }
+.exam-question .sample .lab { color: var(--ink-2); }
+.exam-question .sample pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
 .exam-question summary {
   cursor: pointer;
   color: var(--brand);
   font-weight: 700;
   width: fit-content;
 }
-.exam-question .exam-solution { margin-bottom: 8px; }
+.exam-question .exam-solution {
+  margin-bottom: 8px;
+  color: var(--code-ink);
+}
 .exam-solution code { white-space: pre; }
 .exam-question .btn { margin-top: 8px; }
 .exam-section { margin: 0 0 40px; }
